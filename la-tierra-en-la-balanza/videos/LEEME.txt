@@ -1,0 +1,78 @@
+Coloca aquí los videos en formato MP4 con estos nombres exactos (en minúsculas y sin tildes):
+
+video1.mp4            ¿Por qué el clima es un problema moral? (Lección 1, antes de «Ensancha tu círculo»)
+video2.mp4            ¿Qué es la ética ambiental? (Lección 2, antes de «Dos palabras para empezar»)
+video3a.mp4           La ecología profunda en acción (Lección 3, pestaña 1, 1 a 2 min)
+video3b.mp4           El ecofeminismo en acción (Lección 3, pestaña 2, 1 a 2 min)
+video3c.mp4           El Buen Vivir en acción (Lección 3, pestaña 3, 1 a 2 min)
+video3d.mp4           El pragmatismo en acción (Lección 3, pestaña 4, 1 a 2 min)
+video4.mp4            Las corrientes frente al cambio climático (Lección 4, «Las corrientes frente al clima»)
+video5a.mp4           Violencia lenta: el mercurio en los ríos (Lección 5, pestaña 1, 1 a 2 min)
+video5b.mp4           El ecologismo de los pobres (Lección 5, pestaña 2, 1 a 2 min)
+video5c.mp4           Justicia ambiental: ¿quién carga con el daño? (Lección 5, pestaña 3, 1 a 2 min)
+video5d.mp4           Otra tormenta perfecta: la resistencia a los antibióticos (Lección 5, pestaña 4, 1 a 2 min)
+caso.mp4              Caso: los 25 jóvenes que demandaron por la Amazonía (Actividad 3), opcional
+
+Si falta cualquier video, aparece un aviso y el resto del recurso funciona con normalidad.
+El caso de la Actividad 3 también está escrito dentro de la actividad.
+
+El archivo imsmanifest.xml ya incluye estos nombres: no hay que editarlo.
+Después de agregar los videos, entra a la carpeta del recurso, selecciona todo su contenido
+y comprímelo (imsmanifest.xml debe quedar en la raíz del .zip, no dentro de otra carpeta).
+
+------------------------------------------------------------
+CONTENIDO SUGERIDO PARA LOS VIDEOS
+------------------------------------------------------------
+
+Todos los videos del recurso
+Los guiones completos, con tiempos, narración y lo que se ve en pantalla, están en el
+documento «Guiones de video · La Tierra en la balanza».
+
+videos 5a a 5d · Más allá del clima (Lección 5), de 1 a 2 minutos cada uno
+Reemplazan el texto que tenían las cuatro pestañas. Este es el contenido que cubrían.
+Las fuentes ya están en «Glosario y fuentes».
+
+5a. Violencia lenta (Rob Nixon, Slow Violence and the Environmentalism of the Poor, 2011)
+- Idea: daño que ocurre poco a poco y lejos de la vista. No hay explosión ni titular, y sus
+  efectos se reparten a lo largo de años y generaciones. Por eso es fácil ignorarlo.
+- Problema: el mercurio de la minería ilegal de oro llega a los ríos, a los peces y a quienes los
+  comen. En la sentencia T-622 de 2016 (río Atrato), la Corte Constitucional describió el daño a
+  la salud y la vida de las comunidades negras e indígenas del río. La Ley 1658 de 2013 dio cinco
+  años para eliminar el mercurio de la minería.
+- Lo que permite ver: como el clima, cruza generaciones, cae sobre quienes tienen menos poder y
+  daña también a peces, aves y al río entero.
+- Para pensar: ¿por qué nos cuesta más reaccionar ante un daño lento que ante uno repentino?
+
+5b. Ecologismo de los pobres (Joan Martínez Alier, El ecologismo de los pobres, 2004)
+- Idea: tres ecologismos. El culto a lo silvestre (proteger la naturaleza intacta en parques y
+  reservas), el evangelio de la ecoeficiencia (producir lo mismo con menos daño gracias a la
+  tecnología) y el ecologismo de los pobres (comunidades campesinas, indígenas y afro que
+  defienden el agua, el bosque o la tierra de los que viven).
+- Lo que permite ver: muchas luchas ambientales las encabezan personas que defienden su forma de
+  vida, y que a menudo ni se llaman ecologistas.
+- Un costo: en 2025, por cuarto año seguido, Colombia fue el país con más defensores de la tierra
+  y el ambiente asesinados: 39 (Global Witness, 2026).
+- Para pensar: ¿quién debería tener la última palabra sobre un río: quienes viven de él, el
+  gobierno nacional o una empresa que promete empleo?
+
+5c. Justicia ambiental (Robert Bullard, Dumping in Dixie, 1990)
+- Origen: en 1982, en el condado de Warren (Estados Unidos), una comunidad mayoritariamente
+  afroamericana protestó contra un depósito de residuos tóxicos junto a sus casas. Bullard mostró
+  que basureros e industrias contaminantes se ubicaban con mucha más frecuencia cerca de
+  comunidades negras y pobres.
+- Tres preguntas (Hourdequin, pp. 196-197): ¿cómo se reparten daños y beneficios? ¿quién
+  participa en las decisiones? ¿se reconoce y respeta a las comunidades afectadas?
+- Caso: hasta las soluciones al clima pueden ser injustas. En mayo de 2023, Enel suspendió el
+  parque eólico Windpeshi (La Guajira), que iba a abastecer a unos 500.000 hogares, tras dos años
+  de bloqueos de comunidades wayuu; en 2023 se perdió el 60 % de los días de trabajo.
+- Para pensar: ¿qué tendría que incluir una transición energética para ser justa?
+
+5d. Otra tormenta perfecta: la resistencia a los antibióticos (Compost Collective, 2025, pp. 34-36)
+- Problema: cuando se usan antibióticos de más, las bacterias se vuelven resistentes y los
+  medicamentos dejan de funcionar.
+- Idea: como el clima, cruza fronteras y generaciones y reparte de forma desigual riesgos y
+  beneficios; por eso se la ha llamado otra «tormenta moral perfecta».
+- Lo que permite ver: es una tragedia de los comunes (Lección 2). Que los antibióticos funcionen
+  es un bien común que cada uso innecesario desgasta: el beneficio es pequeño e inmediato; el
+  costo lo pagan otros, en otros lugares y más adelante.
+- Para pensar: ¿tiene alguien derecho a exigir un antibiótico que su médico considera innecesario?
