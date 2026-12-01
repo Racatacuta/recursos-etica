@@ -1,0 +1,14 @@
+Coloca aquí los videos en formato MP4 con estos nombres exactos:
+
+video1.mp4            ¿Quién cuenta? (Lección 1)
+video2.mp4            Singer: la pregunta es «¿pueden sufrir?» (Lección 3, 7:40)
+video4.mp4            Regan: los animales como sujetos de una vida (Lección 4, cerca de 7 min)
+video5.mp4            Dos lentes para leer nuestras prácticas (Lección 6)
+caso.mp4              Caso: los hipopótamos del Magdalena Medio (Actividad 3), opcional
+
+Si falta cualquier video, aparece un aviso y el resto del recurso funciona con normalidad.
+El caso de la Actividad 3 también está escrito dentro de la actividad.
+
+El archivo imsmanifest.xml ya incluye estos cinco nombres: no hay que editarlo.
+Después de agregar los videos, entra a la carpeta del recurso, selecciona todo su contenido
+y comprímelo (imsmanifest.xml debe quedar en la raíz del .zip, no dentro de otra carpeta).
