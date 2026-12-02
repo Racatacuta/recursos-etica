@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Construyan su historia: ¿le alcanza Aristóteles?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#11151b; --bg-panel:#1a212b; --bg-panel-2:#212a36; --line:#31404f;
+    --text:#eee7da; --text-muted:#96a3b0;
+    --gold:#d4ab6c; --gold-dim:#8a6f45;
+    --a:#6f92ab; --b:#c8593f; --c:#9c7fc2; --d:#5fa887;
+    --radius:16px; --shadow:0 20px 50px -20px rgba(0,0,0,.6);
+    --fs-scale:1;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  #page-content .at-wrap, #region-main .at-wrap{margin-top:0;}
+  body{background:radial-gradient(circle at 20% -10%, #202a37 0%, var(--bg) 55%); color:var(--text); font-family:'Inter',system-ui,sans-serif; min-height:100vh;}
+  .at-wrap{max-width:980px; margin:0 auto; padding:26px 18px 60px;}
+
+  .at-header{display:flex; flex-direction:column; gap:12px; margin-bottom:20px;}
+  .at-header-top{display:flex; justify-content:space-between; align-items:flex-start; gap:12px; flex-wrap:wrap;}
+  .at-kicker{font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--gold); font-weight:700;}
+  h1.at-title{font-family:'Playfair Display',serif; font-size:clamp(calc(24px*var(--fs-scale)),4vw,calc(34px*var(--fs-scale))); margin:0; line-height:1.2;}
+  .at-sub{color:var(--text-muted); font-size:calc(14.5px*var(--fs-scale)); max-width:680px; margin:0; line-height:1.55;}
+  .at-progress{display:flex; gap:6px; margin-top:4px; flex-wrap:wrap;}
+  .at-pill{font-size:11px; font-weight:600; padding:6px 10px; border-radius:99px; background:var(--bg-panel); border:1px solid var(--line); color:var(--text-muted); transition:.25s;}
+  .at-pill.active{background:var(--gold); color:#1a140a; border-color:var(--gold);}
+  .at-pill.done{background:var(--bg-panel-2); color:var(--gold); border-color:var(--gold-dim);}
+
+  .at-readmode{display:flex; align-items:center; gap:6px; flex:0 0 auto;}
+  .at-readmode-btn{font-family:inherit; font-weight:800; font-size:13px; cursor:pointer; border-radius:10px; padding:8px 12px; border:1px solid var(--line); background:var(--bg-panel-2); color:var(--text);}
+  .at-readmode-btn:hover{border-color:var(--gold);}
+  .at-readmode-label{font-size:11px; color:var(--text-muted); min-width:38px; text-align:center;}
+
+  .at-screen{display:none; animation:fade .35s ease;}
+  .at-screen.active{display:block;}
+  @keyframes fade{from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:translateY(0);}}
+
+  .at-card{background:linear-gradient(180deg,var(--bg-panel),var(--bg-panel-2)); border:1px solid var(--line); border-radius:var(--radius); padding:22px; box-shadow:var(--shadow); margin-bottom:16px;}
+  h2.at-h2{font-family:'Playfair Display',serif; margin:0 0 4px; font-size:calc(22px*var(--fs-scale));}
+  h3.at-h3{font-family:'Playfair Display',serif; margin:0 0 10px; font-size:calc(17px*var(--fs-scale)); color:var(--gold);}
+
+  .at-steps{display:grid; gap:10px; margin:14px 0 0;}
+  .at-step{display:flex; gap:12px; align-items:flex-start; padding:12px 14px; background:rgba(255,255,255,.02); border:1px solid var(--line); border-radius:12px;}
+  .at-step .n{flex:0 0 auto; width:26px; height:26px; border-radius:50%; background:var(--gold); color:#1a140a; font-weight:800; font-size:13px; display:flex; align-items:center; justify-content:center;}
+  .at-step p{margin:0; font-size:calc(14.5px*var(--fs-scale)); line-height:1.55;}
+  .at-step b{color:var(--gold);}
+
+  .at-btn{font-family:inherit; font-weight:700; font-size:14px; cursor:pointer; border-radius:10px; padding:10px 16px; border:1px solid var(--line); background:var(--bg-panel-2); color:var(--text); transition:.2s;}
+  .at-btn:hover{border-color:var(--gold);}
+  .at-btn.primary{background:var(--gold); color:#1a140a; border-color:var(--gold);}
+  .at-btn.primary:hover{filter:brightness(1.08);}
+  .at-btn.ghost{background:transparent;}
+  .at-btn.small{padding:6px 12px; font-size:12.5px;}
+  .at-btn[disabled]{opacity:.4; cursor:not-allowed;}
+  .at-toggle-row{display:flex; gap:8px; margin:16px 0 4px; flex-wrap:wrap;}
+  .at-notes{display:none; margin-top:14px; padding:14px 16px; border-radius:12px; background:rgba(212,171,108,.08); border:1px dashed var(--gold-dim); font-size:calc(13.5px*var(--fs-scale)); color:var(--text-muted);}
+  .at-notes.show{display:block;}
+  .at-notes b{color:var(--gold);}
+  .at-notes p{margin:0 0 8px; line-height:1.5;}
+  .at-notes p:last-child{margin-bottom:0;}
+
+  /* category blocks */
+  .at-cat{border:1px solid var(--line); border-radius:14px; padding:16px; margin-bottom:14px; background:rgba(255,255,255,.015);}
+  .at-cat-head{display:flex; justify-content:space-between; align-items:flex-start; gap:10px; margin-bottom:10px; flex-wrap:wrap;}
+  .at-cat-title{display:flex; align-items:center; gap:8px;}
+  .at-cat-letter{flex:0 0 auto; width:26px; height:26px; border-radius:8px; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:13px; color:#0c1015;}
+  .at-cat-title b{font-size:calc(15px*var(--fs-scale));}
+  .at-cat-sub{font-size:calc(12.5px*var(--fs-scale)); color:var(--text-muted); margin:2px 0 0 34px;}
+  .at-chips{display:flex; flex-wrap:wrap; gap:8px;}
+  .at-chip{font-family:inherit; font-size:calc(13px*var(--fs-scale)); text-align:left; padding:9px 13px; border-radius:10px; border:1px solid var(--line); background:var(--bg-panel-2); color:var(--text); cursor:pointer; transition:.15s; max-width:100%; line-height:1.4;}
+  .at-chip:hover{border-color:var(--gold);}
+  .at-chip.chosen{border-color:var(--gold); background:rgba(212,171,108,.14); font-weight:700; box-shadow:0 0 0 1px var(--gold) inset;}
+  .at-chip.chosen::before{content:"✓ "; color:var(--gold);}
+
+  .at-summary{position:sticky; top:8px; z-index:5; display:flex; flex-wrap:wrap; gap:8px; padding:12px 14px; border-radius:12px; background:rgba(17,21,27,.92); backdrop-filter:blur(4px); border:1px solid var(--gold-dim); margin-bottom:16px;}
+  .at-summary-item{font-size:calc(12px*var(--fs-scale)); padding:5px 10px; border-radius:99px; background:var(--bg-panel-2); border:1px solid var(--line); color:var(--text-muted);}
+  .at-summary-item.filled{color:#1a140a; font-weight:700;}
+
+  .at-recap{display:grid; gap:8px; margin-bottom:6px;}
+  .at-recap-row{display:flex; gap:10px; align-items:flex-start; padding:10px 12px; border-radius:10px; background:rgba(255,255,255,.02); border-left:4px solid var(--line);}
+  .at-recap-letter{flex:0 0 auto; width:22px; height:22px; border-radius:6px; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:12px; color:#0c1015;}
+  .at-recap-text{font-size:calc(13.5px*var(--fs-scale)); line-height:1.5;}
+
+  .at-instructions{margin:14px 0; padding:14px 16px; border-radius:12px; background:rgba(212,171,108,.07); border:1px solid var(--gold-dim);}
+  .at-instructions p{margin:0 0 8px; font-size:calc(14px*var(--fs-scale)); line-height:1.6;}
+  .at-instructions p:last-child{margin-bottom:0;}
+  .at-instructions b{color:var(--gold);}
+
+  textarea.at-textarea{width:100%; min-height:260px; border-radius:12px; border:1px solid var(--line); background:var(--bg-panel-2); color:var(--text); font-family:inherit; font-size:calc(15px*var(--fs-scale)); padding:14px 16px; resize:vertical; line-height:1.65;}
+  textarea.at-textarea:focus{outline:none; border-color:var(--gold);}
+  .at-field-row{display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; flex-wrap:wrap; gap:8px;}
+  .at-field-label{font-weight:700; font-size:calc(14.5px*var(--fs-scale));}
+  .at-hint{font-size:calc(12px*var(--fs-scale)); color:var(--text-muted);}
+
+  .at-nav-row{display:flex; justify-content:space-between; align-items:center; margin-top:18px; flex-wrap:wrap; gap:10px;}
+  .at-footer-note{margin-top:18px; font-size:12px; color:var(--text-muted); text-align:center;}
+
+  @media (max-width:600px){
+    .at-summary{position:static;}
+    .at-header-top{flex-direction:column;}
+    .at-chip{padding:12px 14px;}
+    .at-btn{padding:12px 18px;}
+    .at-btn.small{padding:11px 14px;}
+    .at-cat-sub{margin-left:0; margin-top:4px;}
+    .at-cat-title{flex-wrap:wrap;}
+  }
+
+  @media (hover:none) and (pointer:coarse){
+    .at-chip, .at-btn{min-height:44px;}
+  }
+
+  .at-banner{
+    margin-top:10px;
+    padding:16px 18px;
+    text-align:center;
+    background:linear-gradient(90deg, rgba(212,171,108,.08), rgba(212,171,108,.18), rgba(212,171,108,.08));
+    border-top:1px solid var(--gold-dim);
+    border-bottom:1px solid var(--gold-dim);
+  }
+  .at-banner p{
+    margin:0;
+    font-family:'Playfair Display',serif;
+    font-style:italic;
+    font-size:calc(14px*var(--fs-scale));
+    color:var(--gold);
+    letter-spacing:.02em;
+  }
+</style>
+</head>
+<body>
+<div class="at-wrap">
+
+  <div class="at-header">
+    <div class="at-header-top">
+      <div class="at-kicker">Taller · Ética de Aristóteles · grupos de 4</div>
+      <div class="at-readmode">
+        <span class="at-readmode-label" id="readmodeLabel">100%</span>
+        <button class="at-readmode-btn" id="readmodeBtn" onclick="cycleReadMode()" title="Agrandar el tamaño del texto">Modo lectura Aa</button>
+      </div>
+    </div>
+    <h1 class="at-title">Construyan su historia: ¿le alcanza Aristóteles?</h1>
+    <p class="at-sub">Construyan entre todos un caso propio combinando cuatro piezas, y pónganlo a prueba con las herramientas de Aristóteles: ¿alcanzan o no?</p>
+    <div class="at-progress" id="progressRow"></div>
+  </div>
+
+  <!-- SCREEN 0: INTRO -->
+  <section class="at-screen active" data-screen="0">
+    <div class="at-card">
+      <h2 class="at-h2">Cómo funciona</h2>
+      <p class="at-sub" style="margin-top:4px;">No hay una historia que les damos: la arman ustedes combinando cuatro piezas, y después la escriben completa.</p>
+      <div class="at-steps">
+        <div class="at-step"><div class="n">1</div><p>Formen grupos de 4. En la pestaña <b>"Elegir piezas"</b>, cada grupo selecciona una opción de cada una de las 4 categorías: A, B, C y D.</p></div>
+        <div class="at-step"><div class="n">2</div><p>Pasen a la pestaña <b>"Escribir historia"</b>: ahí van a ver las piezas que eligieron, y con ellas arman su historia completa —con inicio, nudo y desenlace—. Denle un nombre a su personaje.</p></div>
+        <div class="at-step"><div class="n">3</div><p>La historia debe dejar ver <b>cómo se fue formando —o no— la virtud</b> de su personaje, y <b>por qué le convendría, o no, buscar ser virtuoso</b> en la situación que le tocó vivir.</p></div>
+      </div>
+      <div class="at-toggle-row">
+        <button class="at-btn" id="toggleNotes">Ver notas para el docente</button>
+      </div>
+      <div class="at-notes" id="teacherNotes">
+        <p><b>Ritmo sugerido:</b> instrucciones y formación de grupos, 2-3 min · selección de las 4 piezas, 3-4 min · escritura de la historia, el resto del tiempo disponible. No hay un límite de extensión: prioricen que la historia alcance a tener inicio, nudo y desenlace, y que quede clara la formación —o no— de la virtud del personaje.</p>
+        <p><b>Sobre el dado 🎲:</b> cada categoría tiene un botón "elegir al azar" para grupos que se traben decidiendo. Sigue siendo una forma de seleccionar, no cambia el sentido de la actividad.</p>
+        <p><b>No hay una historia "correcta":</b> lo valioso es que la que escriban ponga a prueba, de verdad, si las herramientas de Aristóteles alcanzan para pensarla o no. La puesta en común y el cierre de la sesión quedan a su criterio, fuera de esta herramienta.</p>
+      </div>
+    </div>
+    <div class="at-nav-row">
+      <span class="at-hint">Paso 1 de 3 →</span>
+      <button class="at-btn primary" onclick="goTo(1)">Empezar a elegir piezas</button>
+    </div>
+  </section>
+
+  <!-- SCREEN 1: SELECCIÓN -->
+  <section class="at-screen" data-screen="1">
+    <div class="at-summary" id="summaryRow"></div>
+
+    <div class="at-card">
+      <h2 class="at-h2">Elijan sus 4 piezas</h2>
+      <p class="at-sub" style="margin-top:4px;">Hagan clic en una opción de cada categoría (o usen 🎲 para elegir al azar). Se puede cambiar la elección haciendo clic en otra opción.</p>
+      <div id="categoriesHost"></div>
+    </div>
+
+    <div class="at-nav-row">
+      <button class="at-btn ghost" onclick="goTo(0)">← Instrucciones</button>
+      <button class="at-btn primary" id="toStoryBtn" disabled onclick="goTo(2)">Continuar a escribir la historia →</button>
+    </div>
+  </section>
+
+  <!-- SCREEN 2: HISTORIA -->
+  <section class="at-screen" data-screen="2">
+    <div class="at-card">
+      <h2 class="at-h2">Sus piezas</h2>
+      <div class="at-recap" id="recapHost"></div>
+      <button class="at-btn small" onclick="goTo(1)">✏️ Cambiar piezas</button>
+    </div>
+
+    <div class="at-card">
+      <h2 class="at-h2">Escriban su historia</h2>
+      <div class="at-instructions">
+        <p>La historia debe tener <b>inicio, nudo y desenlace</b> —no hace falta que sea larga, pero sí que esté completa—. No hay límite de extensión: tómense el tiempo que necesiten.</p>
+        <p>Además, debe dejar ver dos cosas: <b>cómo se fue formando —o no— la virtud</b> de su personaje —a partir de qué hábitos, qué motivos, qué prudencia o falta de ella—, y <b>por qué le convendría, o no, buscar ser virtuoso</b> en la situación que le tocó vivir.</p>
+      </div>
+      <div class="at-field-row">
+        <span class="at-field-label">Su historia</span>
+        <span class="at-hint">No olviden ponerle nombre a su personaje.</span>
+      </div>
+      <textarea class="at-textarea" id="storyBox" placeholder="Escriban aquí su historia."></textarea>
+      <div class="at-nav-row">
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="at-btn small ghost" onclick="copyStory()">Copiar historia</button>
+          <button class="at-btn small primary" id="finishBtn" onclick="markFinished()">Hemos terminado</button>
+        </div>
+        <span class="at-hint" id="storyHint"></span>
+      </div>
+    </div>
+
+    <p class="at-footer-note">Taller basado en el resumen de la ética aristotélica elaborado a partir de Barnes (1999), Camps (2013) y Reale (1985).</p>
+  </section>
+
+</div>
+
+<footer class="at-banner"><p>Marya Hinira Sáenz Cabezas</p></footer>
+
+<script src="lib/scorm.js"></script>
+<script>
+(function(){
+"use strict";
+
+var CATS = [
+  {key:"A", label:"El rol", sub:"¿quién decide?", color:"var(--a)",
+    options:[
+      "Un profesional de salud en un hospital o puesto rural",
+      "Un docente o el rector de un colegio",
+      "El administrador de una finca ganadera o de una empresa petrolera",
+      "Un funcionario de atención a víctimas o de la alcaldía",
+      "El líder de una junta de acción comunal o de una vereda",
+      "Quien administra un negocio o una cuenta que creció de golpe en redes sociales",
+      "Uno de los dos en una relación de noviazgo",
+      "Un estudiante universitario"
+    ]},
+  {key:"B", label:"La población", sub:"¿sobre quién, o con quién, decide?", color:"var(--b)",
+    options:[
+      "Familias desplazadas que llegan a la ciudad",
+      "Migrantes venezolanos que buscan trabajo en la región",
+      "Trabajadores temporales de la cosecha o de la perforación petrolera",
+      "Usuarios anónimos de una plataforma digital",
+      "Estudiantes nuevos que llegan cada semestre a una universidad que no da abasto",
+      "Excombatientes en reincorporación y las comunidades que los reciben"
+    ]},
+  {key:"C", label:"La grieta", sub:"¿qué cambió hace poco?", color:"var(--c)",
+    options:[
+      "El grupo se multiplicó de un momento a otro y ya nadie se conoce entre sí",
+      "Ya no alcanza el tiempo, el presupuesto o el personal para atender a todos como antes",
+      "Las decisiones que antes se tomaban cara a cara ahora se toman a distancia",
+      "Llegó una alerta que obliga a decidir ya, sin toda la información",
+      "Apareció una tercera persona, oferta o alternativa que antes no existía",
+      "Lo que antes era una excepción ocasional se volvió la manera normal de hacer las cosas",
+      "La respuesta que antes daba una persona ahora la da un sistema, una fila virtual o un algoritmo",
+      "Se supo algo que cambia por completo lo que se creía saber, pero no hay tiempo de confirmarlo",
+      "La comunidad que antes respaldaba esa decisión ya no está o está dividida"
+    ]},
+  {key:"D", label:"El antes", sub:"¿qué hábito traía el personaje antes de que cambiara la situación?", color:"var(--d)",
+    options:[
+      "Antes conocía a cada persona por su nombre, pero ahora ve una fila o un número",
+      "Antes consultaba con otros antes de decidir, pero ahora decide solo y rápido",
+      "Antes actuaba con calma, pero ahora aplaza o despacha rápido lo que le toca",
+      "Antes le importaba cada caso, pero ahora nota que siente menos",
+      "Antes cumplía lo que prometía sin pensarlo dos veces, pero ahora empieza a poner excusas",
+      "Antes dedicaba tiempo real a estar presente con el otro, pero ahora contesta rápido y sigue en lo suyo",
+      "Antes le costaba decir que no, pero ahora dice que sí a todo sin medir si puede cumplir",
+      "Antes pedía ayuda o consejo cuando dudaba, pero ahora prefiere resolver solo aunque no esté seguro",
+      "Antes notaba lo que alguien cercano necesitaba sin que se lo dijeran, pero ahora espera a que se lo digan"
+    ]}
+];
+
+var selections = {A:null, B:null, C:null, D:null};
+
+// ---------------- READING MODE ----------------
+var READ_SCALES = [1, 1.15, 1.3];
+var readIdx = 0;
+window.cycleReadMode = function(){
+  readIdx = (readIdx + 1) % READ_SCALES.length;
+  var scale = READ_SCALES[readIdx];
+  document.documentElement.style.setProperty('--fs-scale', scale);
+  document.getElementById('readmodeLabel').textContent = Math.round(scale*100) + '%';
+};
+
+// ---------------- PROGRESS ----------------
+var progressLabels = ["Instrucciones","Elegir piezas","Escribir historia"];
+var progressRow = document.getElementById('progressRow');
+progressLabels.forEach(function(lbl){
+  var p=document.createElement('span'); p.className='at-pill'; p.textContent=lbl; progressRow.appendChild(p);
+});
+var current = 0;
+function refreshProgress(){
+  Array.prototype.forEach.call(progressRow.children,function(el,i){
+    el.classList.toggle('active', i===current);
+    el.classList.toggle('done', i<current);
+  });
+}
+window.goTo = function(n){
+  current = n;
+  document.querySelectorAll('.at-screen').forEach(function(s){
+    s.classList.toggle('active', String(s.dataset.screen)===String(n));
+  });
+  refreshProgress();
+  window.scrollTo({top:0, behavior:'smooth'});
+  if(n===2) buildRecap();
+};
+
+// ---------------- TEACHER NOTES TOGGLE ----------------
+document.getElementById('toggleNotes').addEventListener('click', function(){
+  var n = document.getElementById('teacherNotes');
+  n.classList.toggle('show');
+  this.textContent = n.classList.contains('show') ? 'Ocultar notas para el docente' : 'Ver notas para el docente';
+});
+
+// ---------------- SUMMARY STRIP (screen 1) ----------------
+var summaryRow = document.getElementById('summaryRow');
+function refreshSummary(){
+  summaryRow.innerHTML = '';
+  CATS.forEach(function(cat){
+    var span = document.createElement('span');
+    var filled = !!selections[cat.key];
+    span.className = 'at-summary-item' + (filled ? ' filled' : '');
+    if(filled) span.style.background = cat.color;
+    span.textContent = cat.key + ': ' + (filled ? truncate(selections[cat.key],38) : 'sin elegir');
+    summaryRow.appendChild(span);
+  });
+  var allFilled = CATS.every(function(c){ return !!selections[c.key]; });
+  document.getElementById('toStoryBtn').disabled = !allFilled;
+}
+function truncate(s,n){ return s.length>n ? s.slice(0,n-1)+'…' : s; }
+
+// ---------------- BUILD CATEGORY BLOCKS ----------------
+var host = document.getElementById('categoriesHost');
+CATS.forEach(function(cat){
+  var block = document.createElement('div');
+  block.className = 'at-cat';
+  var chipsHtml = cat.options.map(function(opt,i){
+    return '<button type="button" class="at-chip" data-key="'+cat.key+'" data-idx="'+i+'" onclick="selectOption(\''+cat.key+'\','+i+')">'+opt+'</button>';
+  }).join('');
+  block.innerHTML =
+    '<div class="at-cat-head">'+
+      '<div>'+
+        '<div class="at-cat-title"><span class="at-cat-letter" style="background:'+cat.color+'">'+cat.key+'</span><b>'+cat.label+'</b></div>'+
+        '<div class="at-cat-sub">'+cat.sub+'</div>'+
+      '</div>'+
+      '<button type="button" class="at-btn small" onclick="randomPick(\''+cat.key+'\')">🎲 Elegir al azar</button>'+
+    '</div>'+
+    '<div class="at-chips">'+chipsHtml+'</div>';
+  host.appendChild(block);
+});
+
+window.selectOption = function(key, idx){
+  var cat = CATS.filter(function(c){return c.key===key;})[0];
+  selections[key] = cat.options[idx];
+  renderCategoryState(key);
+  refreshSummary();
+};
+
+window.randomPick = function(key){
+  var cat = CATS.filter(function(c){return c.key===key;})[0];
+  var idx = Math.floor(Math.random()*cat.options.length);
+  selectOption(key, idx);
+};
+
+function renderCategoryState(key){
+  document.querySelectorAll('.at-chip[data-key="'+key+'"]').forEach(function(chip){
+    chip.classList.toggle('chosen', chip.textContent.replace(/^✓\s*/,'') === selections[key]);
+  });
+}
+
+// ---------------- RECAP (screen 2) ----------------
+var recapHost = document.getElementById('recapHost');
+function buildRecap(){
+  recapHost.innerHTML = '';
+  CATS.forEach(function(cat){
+    var row = document.createElement('div');
+    row.className = 'at-recap-row';
+    row.style.borderLeftColor = cat.color;
+    row.innerHTML =
+      '<span class="at-recap-letter" style="background:'+cat.color+'">'+cat.key+'</span>'+
+      '<span class="at-recap-text">'+(selections[cat.key] || '(sin elegir todavía — vuelvan a "Elegir piezas")')+'</span>';
+    recapHost.appendChild(row);
+  });
+}
+
+// ---------------- STORY BOX ----------------
+var storyBox = document.getElementById('storyBox');
+var storyHint = document.getElementById('storyHint');
+var finishBtn = document.getElementById('finishBtn');
+
+window.copyStory = function(){
+  var text = storyBox.value;
+  if(!text.trim()){ alert('Todavía no han escrito nada.'); return; }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){ flashHint('Historia copiada.'); }, function(){ flashHint('No se pudo copiar automáticamente — selecciónenla manualmente.'); });
+  } else {
+    storyBox.select();
+    try{ document.execCommand('copy'); flashHint('Historia copiada.'); }
+    catch(e){ flashHint('No se pudo copiar automáticamente — selecciónenla manualmente.'); }
+  }
+};
+function flashHint(msg){
+  storyHint.textContent = msg;
+  setTimeout(function(){ storyHint.textContent = ''; }, 2200);
+}
+
+window.markFinished = function(){
+  if(!storyBox.value.trim()){ alert('Escriban su historia antes de marcarla como terminada.'); return; }
+  finishBtn.textContent = '✓ Marcada como terminada';
+  finishBtn.disabled = true;
+  if(window.scormComplete) window.scormComplete();
+};
+
+// ---------------- INIT ----------------
+CATS.forEach(function(c){ renderCategoryState(c.key); });
+refreshSummary();
+refreshProgress();
+})();
+</script>
+</body>
+</html>
